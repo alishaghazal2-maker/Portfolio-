@@ -1,60 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>My Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alisha Ghazal - Portfolio</title>
 <style>
-body{font-family:Arial; margin:0; background:#0f172a; color:white; text-align:center}
-header{padding:60px 20px}
-h1{font-size:40px; color:#38bdf8}
-button{padding:10px 20px; border-radius:20px; border:none; background:#38bdf8; cursor:pointer}
-.card{background:white; color:black; margin:15px; padding:20px; border-radius:15px; display:inline-block; width:250px}
-.skill{display:inline-block; background:#1e293b; padding:8px 15px; margin:5px; border-radius:20px; border:1px solid #38bdf8}
-input{padding:10px; width:80%; margin:5px; border-radius:10px}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: #f0f2f5; color: #333; line-height: 1.6; }
+header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: white; text-align: center; padding: 60px 20px; }
+header h1 { font-size: 42px; margin-bottom: 10px; }
+header p { font-size: 18px; opacity: 0.9; }
+header .tag { background: #ff6b6b; display: inline-block; padding: 6px 18px; border-radius: 20px; margin-top: 15px; font-size: 14px; font-weight: bold; }
+.container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+.card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 25px; }
+.card h2 { color: #203a43; margin-bottom: 12px; border-bottom: 3px solid #ff6b6b; display: inline-block; padding-bottom: 5px; }
+.skills span { display: inline-block; background: #eef2ff; color: #203a43; padding: 8px 15px; border-radius: 20px; margin: 5px 5px 0 0; font-weight: 600; font-size: 14px; }
+.project { border: 1px solid #eee; border-radius: 10px; padding: 20px; margin-top: 15px; }
+.project h3 { color: #203a43; }
+.project p { margin: 8px 0 12px 0; color: #666; }
+.project a { display: inline-block; background: #203a43; color: white; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-size: 14px; margin-right: 8px; }
+.project a.live { background: #ff6b6b; }
+footer { text-align: center; padding: 25px; color: #888; font-size: 14px; }
 </style>
 </head>
 <body>
 
 <header>
 <h1>Alisha Ghazal</h1>
-<p>I am a Web Developer</p>
-<p>HTML | CSS | JavaScript</p>
-<button onclick="alert('Resume Download Soon')">Download Resume</button>
-<button onclick="toggleMode()">Dark / Light Mode</button>
+<p>Front-End Developer | Web Designer</p>
+<div class="tag">Available for Work</div>
 </header>
 
+<div class="container">
+
+<div class="card">
 <h2>About Me</h2>
-<p>I am learning Web Development from TRAINLYZE. I build responsive websites.</p>
+<p>Hello! I'm Alisha Ghazal, a passionate front-end developer from Pakistan. I love creating beautiful, responsive and user-friendly websites using HTML, CSS and JavaScript. My goal is to become a professional Full-Stack Developer.</p>
+</div>
 
+<div class="card">
 <h2>Tech Stack</h2>
-<div><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span></div>
+<div class="skills">
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+<span>GitHub</span>
+<span>GitHub Pages</span>
+<span>Responsive Design</span>
+</div>
+</div>
 
+<div class="card">
 <h2>My Projects</h2>
-<div class="card"><h3>Project 1</h3><p>Portfolio Website</p><a href="#">GitHub Link</a></div>
-<div class="card"><h3>Project 2</h3><p>Task Planner App</p><a href="#">GitHub Link</a></div>
 
-<h2>Contact Me</h2>
-<input type="text" id="name" placeholder="Your Name"><br>
-<input type="email" id="email" placeholder="Your Email"><br>
-<button onclick="submitForm()">Send</button>
-<p id="msg"></p>
+<div class="project">
+<h3>Project 1 - Portfolio Website</h3>
+<p>My personal portfolio website made with HTML & CSS. Fully responsive and hosted on GitHub Pages.</p>
+<a href="index.html">GitHub Link</a>
+<a class="live" href="index.html">Live Demo</a>
+</div>
 
-<script>
-function toggleMode(){
-  if(document.body.style.background=='white'){
-    document.body.style.background='#0f172a'; document.body.style.color='white';
-  } else {
-    document.body.style.background='white'; document.body.style.color='black';
-  }
-}
-function submitForm(){
-  let n=document.getElementById('name').value;
-  let e=document.getElementById('email').value;
-  if(n=='' || e==''){
-    document.getElementById('msg').innerText='Please fill all fields!';
-  } else {
-    document.getElementById('msg').innerText='Message Sent Successfully!';
-  }
-}
-</script>
+<div class="project">
+<h3>Project 2 - Task Planner App</h3>
+<p>A beautiful and simple Task Planner App to manage daily tasks, built with HTML, CSS & JavaScript.</p>
+<a href="task-planner.html">GitHub Link</a>
+<a class="live" href="task-planner.html">Live Demo</a>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Contact</h2>
+<p>Email: alishaghazal@example.com</p>
+<p>Location: Pakistan</p>
+<p>GitHub: github.com/alishaghazal2-maker</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Alisha Ghazal. All rights reserved. Made with ❤️</p>
+</footer>
+
 </body>
 </html>
