@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><title>Task Planner</title>
+<style>
+body{font-family:Arial; background:#f1f5f9; text-align:center}
+.box{background:white; width:90%; max-width:400px; margin:20px auto; padding:20px; border-radius:15px}
+input{padding:10px; width:65%}
+button{padding:10px; background:#2563eb; color:white; border:none; border-radius:8px}
+li{list-style:none; background:#e2e8f0; margin:8px 0; padding:10px; border-radius:10px; display:flex; justify-content:space-between}
+.done{text-decoration:line-through; color:grey}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>My Task Planner</h2>
+<input id="taskInput" placeholder="Add new task...">
+<button onclick="addTask()">Add</button><br><br>
+<button onclick="filterTasks('all')">All</button>
+<button onclick="filterTasks('pending')">Pending</button>
+<button onclick="filterTasks('completed')">Completed</button>
+<ul id="list"></ul>
+</div>
+<script>
+let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+let filter='all';
+function save(){ localStorage.setItem('tasks', JSON.stringify(tasks)); show(); }
+function addTask(){
+  let v=document.getElementById('taskInput').value;
+  if(v=='') return alert('Please write task');
+  tasks.push({text:v, done:false});
+  document.getElementById('taskInput').value='';
+  save();
+}
+function show(){
+  let ul=document.getElementById('list'); ul.innerHTML='';
+  tasks.forEach((t,i)=>{
+    if(filter=='pending' && t.done) return;
+    if(filter=='completed' && !t.done) return;
+    ul.innerHTML += `<li class="${t.done?'done':''}"><span onclick="toggleTask(${i})">${t.text}</span> <span><button onclick="editTask(${i})">Edit</button> <button onclick="deleteTask(${i})">Delete</button></span></li>`;
+  });
+}
+function toggleTask(i){ tasks[i].done=!tasks[i].done; save(); }
+function deleteTask(i){ tasks.splice(i,1); save(); }
+function editTask(i){ let n=prompt('Edit task', tasks[i].text); if(n){tasks[i].text=n; save();} }
+function filterTasks(f){ filter=f; show(); }
+show();
+</script>
+</body>
+</html>
